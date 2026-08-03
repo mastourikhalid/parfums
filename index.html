@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'ÉLIXIR RARE — Haute Parfumerie Royale</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       LUXURY DESIGN SYSTEM & CONSTANTS
+       ========================================================== */
+    :root {
+      --bg-dark: #040406;
+      --bg-surface: #0A0A0D;
+      --bg-card: rgba(15, 15, 20, 0.88);
+      --gold-primary: #D4AF37;
+      --gold-light: #F7E7CE;
+      --gold-dark: #9A7B38;
+      --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+      --text-main: #FAFAFA;
+      --text-muted: #A09FA6;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-glow: rgba(212, 175, 55, 0.55);
+      --glass-bg: rgba(10, 10, 14, 0.88);
+      --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.85);
+      --shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.95), 0 0 45px rgba(212, 175, 55, 0.3);
+      --font-heading: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* High-Performance Fluid Smoke & Mist Overlay Canvas */
+    #smoke-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* Custom Golden Cursor */
+    @media (min-width: 1025px) {
+      #cursor-follower {
+        position: fixed;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--gold-primary);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease;
+        z-index: 9999;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+      }
+      #cursor-dot {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: var(--gold-light);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+      }
+    }
+
+    .gold-gradient-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding: 0 1rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-style: italic;
+      color: var(--gold-primary);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #000;
+      padding: 0.95rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      padding: 0.95rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border: 1px solid var(--border-glow);
+      transition: var(--transition);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 1rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      transition: var(--transition);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+    }
+
+    /* ==========================================================
+       HEADER & NAV
+       ========================================================== */
+    .top-announcement {
+      background: #030304;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      letter-spacing: 0.25em;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .icon-trigger {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .icon-trigger:hover {
+      color: var(--gold-primary);
+    }
+
+    .badge-count {
+      background: var(--gold-gradient);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      z-index: 2500;
+      padding: 3rem 2rem;
+      transition: left 0.4s var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .mobile-nav-drawer.open {
+      left: 0;
+    }
+
+    .mobile-nav-drawer a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================
+       HERO SHOWCASE WITH BOTTLE SPRAY MIST
+       ========================================================== */
+    .hero-container {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 70% 50%, rgba(212, 175, 55, 0.12) 0%, rgba(4, 4, 6, 1) 75%);
+    }
+
+    .hero-layout {
+      max-width: 1400px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      z-index: 2;
+    }
+
+    .hero-text-block h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .hero-text-block p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .hero-gallery-frame {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-main-img-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow-hover);
+      background: rgba(15, 15, 20, 0.8);
+      cursor: pointer;
+      transition: transform 0.6s var(--transition);
+    }
+
+    .hero-main-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 1s var(--transition);
+    }
+
+    .hero-main-img-wrap:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Spray Mist Emitter Point indicator on top of nozzle */
+    .bottle-nozzle-target {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+    }
+
+    /* Ambient Fragrance Aura */
+    .fragrance-aura {
+      position: absolute;
+      width: 130%;
+      height: 130%;
+      background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, rgba(0,0,0,0) 70%);
+      animation: auraPulse 4s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes auraPulse {
+      0% { transform: scale(0.9); opacity: 0.3; }
+      100% { transform: scale(1.15); opacity: 0.8; }
+    }
+
+    /* ==========================================================
+       SEARCH & FILTERS
+       ========================================================== */
+    .controls-wrapper {
+      max-width: 1440px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 0.9rem 1.2rem 0.9rem 2.8rem;
+      border-radius: 50px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
+      font-size: 0.9rem;
+    }
+
+    .filter-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.7rem 1.6rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border-radius: 50px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      color: var(--gold-light);
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.12);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.18);
+    }
+
+    /* ==========================================================
+       PRODUCT GRID & CARDS
+       ========================================================== */
+    .collection-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.25s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(15px);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-image-container {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      background: #070709;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--transition);
+      filter: brightness(0.92) contrast(1.05);
+    }
+
+    .product-card:hover .product-image-container img {
+      transform: scale(1.08);
+      filter: brightness(1.02);
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(5, 5, 7, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: #FFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 5;
+    }
+
+    .wishlist-btn.active, .wishlist-btn:hover {
+      color: #E74C3C;
+      border-color: #E74C3C;
+      background: rgba(231, 76, 60, 0.15);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(5, 5, 7, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-primary);
+      font-size: 0.65rem;
+      padding: 0.35rem 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border-radius: 3px;
+    }
+
+    .product-details {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .notes-pyramid-tags {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .note-tag {
+      font-size: 0.65rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 1.2rem;
+      gap: 0.5rem;
+    }
+
+    .product-price {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .card-actions-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================
+       CONTACT & SOCIALS
+       ========================================================== */
+    .story-banner {
+      position: relative;
+      padding: 8rem 2rem;
+      background: linear-gradient(rgba(4, 4, 6, 0.85), rgba(4, 4, 6, 0.92)), url('https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1800&q=90') center/cover no-repeat fixed;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .story-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: #FFF;
+      margin-bottom: 2rem;
+    }
+
+    .contact-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2.5rem;
+      border-radius: 6px;
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .contact-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--gold-light);
+      font-size: 1.5rem;
+    }
+
+    .contact-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-card p, .contact-card a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .contact-card a:hover {
+      color: var(--gold-primary);
+    }
+
+    .social-links-row {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.15);
+      color: #FFF;
+      transform: translateY(-3px);
+    }
+
+    .social-btn.disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================
+       MODALS & DRAWERS
+       ========================================================== */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .drawer-mask.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      z-index: 3001;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.4s var(--transition);
+    }
+
+    .drawer-mask.open .side-drawer {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.2rem;
+    }
+
+    .drawer-header h3 {
+      font-family: var(--font-heading);
+      letter-spacing: 0.15em;
+      font-size: 1.1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      color: var(--gold-primary);
+    }
+
+    .drawer-items-list {
+      flex: 1;
+      overflow-y: auto;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .drawer-item-row {
+      display: flex;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.9rem;
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    .drawer-item-row img {
+      width: 65px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .drawer-item-info {
+      flex: 1;
+    }
+
+    .drawer-item-info h4 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .drawer-item-info p {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-top: 0.2rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .qty-btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0.3rem;
+    }
+
+    .remove-item-btn:hover {
+      color: #E74C3C;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.5rem;
+    }
+
+    .drawer-summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 4000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      padding: 1.5rem;
+    }
+
+    .modal-mask.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      border-radius: 6px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold-light);
+    }
+
+    .form-control {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition);
+      border-radius: 4px;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .order-summary-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      font-size: 0.82rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #020203;
+      border-top: 1px solid var(--border-subtle);
+      padding: 5rem 2rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-col ul a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .footer-col ul a:hover {
+      color: var(--gold-primary);
+    }
+
+    .footer-bottom {
+      max-width: 1440px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-layout { grid-template-columns: 1fr; text-align: center; }
+      .hero-text-block p { margin: 0 auto 2rem; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .product-card-footer { flex-direction: column; align-items: stretch; text-align: center; gap: 0.8rem; }
+      .card-actions-group { justify-content: center; }
+      .modal-card { padding: 1.5rem; }
+      .top-announcement { flex-direction: column; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- High-End Smoke & Fragrance Vapor Canvas Effect -->
+  <canvas id="smoke-canvas"></canvas>
+
+  <!-- Cursor follower -->
+  <div id="cursor-follower"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- Announcement Bar -->
+  <div class="top-announcement">
+    <span>LIVRAISON EXPRESS &bull; BENI MELLAL & PARTOUT AU MAROC</span>
+    <span>PAIEMENT À LA LIVRAISON</span>
+    <span>ASSISTANCE: +212 684 604 167</span>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-wrapper">
+      <button class="mobile-menu-btn" id="mobile-menu-open" aria-label="Menu">&#9776;</button>
+      <a href="#" class="nav-brand">L'ÉLIXIR RARE</a>
+      
+      <ul class="nav-links">
+        <li><a href="#creations" class="active">Collection</a></li>
+        <li><a href="#heritage">Maison</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#order-direct">Commande Directe</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-trigger" id="wishlist-open-btn" title="Favoris">
+          <span>&#9825;</span>
+          <span class="badge-count" id="wishlist-badge">0</span>
+        </button>
+        <button class="icon-trigger" id="cart-open-btn" title="Panier">
+          <span>&#128092;</span>
+          <span class="badge-count" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-drawer">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="nav-brand">L'ÉLIXIR</span>
+      <button class="close-btn" id="mobile-menu-close">&times;</button>
+    </div>
+    <a href="#creations" class="mobile-nav-link">Collection</a>
+    <a href="#heritage" class="mobile-nav-link">Maison</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a href="#order-direct" class="mobile-nav-link">Commande WhatsApp</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-container">
+    <div class="hero-layout">
+      <div class="hero-text-block">
+        <p class="section-header p" style="text-align: left; margin-bottom: 0.5rem;">Extrait de Parfum Haute Couture</p>
+        <h1 class="gold-gradient-text">NUIT D'OR ROYALE</h1>
+        <p>Un sillage envoûtant d'Oud sauvage et d'Ambre liquide. Cliquez sur le flacon pour diffuser la vapeur odorante et le fumé d'encens.</p>
+        <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+          <button class="btn-gold" onclick="buyNowDirect(1, event)">Commander Maintenant &bull; 1299 DH</button>
+          <button class="btn-outline" onclick="openQuickView(1, event)">Découvrir les Notes</button>
+        </div>
+      </div>
+      <div class="hero-gallery-frame">
+        <div class="fragrance-aura"></div>
+        <div class="hero-main-img-wrap" id="hero-bottle" onclick="triggerSprayMistFX(event)">
+          <div class="bottle-nozzle-target" id="hero-nozzle"></div>
+          <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=90" alt="Nuit d'Or Royale">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls-wrapper" id="creations">
+    <div class="search-box">
+      <span class="search-icon">&#128092;</span>
+      <input type="text" id="search-input" placeholder="Rechercher un parfum, une note (Oud, Rose, Ambre...)...">
+    </div>
+
+    <div class="filter-wrapper">
+      <button class="filter-btn active" data-cat="all">Tous les Parfums</button>
+      <button class="filter-btn" data-cat="oud">Oud & Orient</button>
+      <button class="filter-btn" data-cat="floral">Rose & Fleurs</button>
+      <button class="filter-btn" data-cat="solar">Ambre & Solaire</button>
+    </div>
+  </div>
+
+  <!-- Product Gallery -->
+  <section class="collection-section">
+    <div class="section-header">
+      <h2>Haute Collection</h2>
+      <p>Formulé à Grasse • Édition Limitée</p>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <!-- Story Banner -->
+  <section class="story-banner" id="heritage">
+    <div class="story-content">
+      <p class="section-header p" style="margin-bottom: 1rem;">Haute Parfumerie Artisanale</p>
+      <blockquote class="story-quote">
+        "Le parfum est une fumée sacrée, une empreinte invisible mais inoubliable."
+      </blockquote>
+      <p style="letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-primary); font-size: 0.85rem;">MAISON L'ÉLIXIR RARE</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <h2>Maison & Contact</h2>
+      <p>Une expérience personnalisée à votre écoute</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon-wrap">&#128205;</div>
+        <h3>EMPLACEMENT</h3>
+        <p>Beni Mellal, Maroc</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon-wrap">&#128222;</div>
+        <h3>COMMANDE & WHATSAPP</h3>
+        <p><a href="tel:+212684604167">+212 684 604 167</a></p>
+        <p><a href="https://wa.me/212684604167" target="_blank" style="color: var(--gold-primary);">Discuter sur WhatsApp</a></p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon-wrap">&#9993;</div>
+        <h3>COURRIEL</h3>
+        <p><a href="mailto:khalidmastouri2003@gmail.com">khalidmastouri2003@gmail.com</a></p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon-wrap">&#10024;</div>
+        <h3>RESEAUX SOCIAUX</h3>
+        <div class="social-links-row">
+          <!-- Facebook Linked -->
+          <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.5C10 7.01 11.49 5.65 13.75 5.65c1.08 0 2.21.19 2.21.19v2.43h-1.25c-1.23 0-1.62.77-1.62 1.56V12h2.77l-.44 3h-2.33v6.8C18.56 20.87 22 16.84 22 12z"/></svg>
+          </a>
+          <!-- Instagram Icon Only -->
+          <span class="social-btn disabled" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </span>
+          <!-- TikTok Icon Only -->
+          <span class="social-btn disabled" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-mask" id="cart-drawer-mask">
+    <div class="side-drawer">
+      <div>
+        <div class="drawer-header">
+          <h3>VOTRE PANIER</h3>
+          <button class="close-btn" id="cart-close-btn">&times;</button>
+        </div>
+        <div class="drawer-items-list" id="cart-items-container">
+          <!-- Items injected -->
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <div class="drawer-summary-line">
+          <span>Total:</span>
+          <span id="cart-total-price" style="color: var(--gold-light);">0 DH</span>
+        </div>
+        <button class="btn-whatsapp" id="cart-checkout-btn">
+          <span>Commander via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-mask" id="wishlist-drawer-mask">
+    <div class="side-drawer">
+      <div>
+        <div class="drawer-header">
+          <h3>MES FAVORIS</h3>
+          <button class="close-btn" id="wishlist-close-btn">&times;</button>
+        </div>
+        <div class="drawer-items-list" id="wishlist-items-container">
+          <!-- Items injected -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Checkout Modal -->
+  <div class="modal-mask" id="checkout-modal">
+    <div class="modal-card" id="order-direct">
+      <button class="close-btn" id="checkout-modal-close" style="position: absolute; top: 1.2rem; right: 1.5rem;">&times;</button>
+      
+      <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.6rem;">Finaliser la Commande</h2>
+        <p style="font-size: 0.95rem;">Envoi immédiat sur WhatsApp (+212 684 604 167)</p>
+      </div>
+
+      <div class="order-summary-box" id="checkout-summary"></div>
+
+      <form id="whatsapp-order-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nom Complet *</label>
+            <input type="text" id="cust-name" class="form-control" placeholder="ex: Karim Benali" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" id="cust-phone" class="form-control" placeholder="ex: 0684604167" required>
+          </div>
+          <div class="form-group">
+            <label>Ville *</label>
+            <input type="text" id="cust-city" class="form-control" placeholder="ex: Beni Mellal, Casablanca, Rabat" required>
+          </div>
+          <div class="form-group">
+            <label>Adresse de Livraison *</label>
+            <input type="text" id="cust-address" class="form-control" placeholder="ex: Quarter Al Riad, N° 45" required>
+          </div>
+          <div class="form-group full">
+            <label>Notes Spéciales</label>
+            <textarea id="cust-notes" class="form-control" rows="2" placeholder="Instructions préférées..."></textarea>
+          </div>
+          <div class="form-group full" style="margin-top: 1rem;">
+            <button type="submit" class="btn-whatsapp">
+              Envoyer la Commande sur WhatsApp
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-mask" id="quickview-modal">
+    <div class="modal-card" style="max-width: 800px;">
+      <button class="close-btn" onclick="closeModal('quickview-modal')" style="position: absolute; top: 1.2rem; right: 1.5rem;">&times;</button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="nav-brand" style="display: block; margin-bottom: 1.2rem;">L'ÉLIXIR RARE</a>
+        <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 300px;">
+          Maison de Haute Parfumerie Royale. Extraits purs façonnés avec les matières les plus précieuses.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>COMMANDE & CONTACT</h4>
+        <ul>
+          <li><a href="tel:+212684604167">Tél: +212 684 604 167</a></li>
+          <li><a href="https://wa.me/212684604167" target="_blank">WhatsApp: +212 684 604 167</a></li>
+          <li><a href="mailto:khalidmastouri2003@gmail.com">khalidmastouri2003@gmail.com</a></li>
+          <li><a href="#contact">Beni Mellal, Maroc</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SERVICE CLIENT</h4>
+        <ul>
+          <li><a href="#">Livraison à Beni Mellal & Maroc</a></li>
+          <li><a href="#">Paiement à la livraison</a></li>
+          <li><a href="https://wa.me/212684604167" target="_blank">Support WhatsApp 7j/7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 L'ÉLIXIR RARE. TOUS DROITS RÉSERVÉS.</span>
+      <span>BENI MELLAL, MAROC &bull; PAIEMENT À LA LIVRAISON</span>
+    </div>
+  </footer>
+
+  <!-- ==========================================================
+       SMOKE & MIST CANVAS ENGINE + SYSTEM LOGIC
+       ========================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = "212684604167";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "NUIT D'OR ROYALE",
+        subtitle: "Oud d'Assam & Rose de Damas",
+        category: "oud",
+        price: 1299,
+        badge: "Bestseller",
+        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=90",
+        notes: ["Oud Sauvage", "Rose Damascena", "Ambre 24K"],
+        description: "Un mélange somptueux d'Oud d'Assam vieilli et de roses récoltées à l'aube."
+      },
+      {
+        id: 2,
+        name: "VELOURS NOIR",
+        subtitle: "Encens Fumé & Truffe Noire",
+        category: "oud",
+        price: 1499,
+        badge: "Réserve Privée",
+        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=90",
+        notes: ["Encens Fumé", "Truffe Noire", "Vanille Bourbon"],
+        description: "Une création nocturne envoûtante mariant l'encens résineux et la vanille bourbon."
+      },
+      {
+        id: 3,
+        name: "IRIS ÉTHÉRÉ",
+        subtitle: "Orris de Florence & Violette",
+        category: "floral",
+        price: 899,
+        badge: "Élégance",
+        image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=90",
+        notes: ["Beurre d'Iris", "Feuille de Violette", "Cèdre Blanc"],
+        description: "Un parfum poudré et aristocratique élaboré à partir d'Iris de Florence maturé."
+      },
+      {
+        id: 4,
+        name: "ROSE IMPÉRIALE",
+        subtitle: "Rose de Grasse & Poivre Rose",
+        category: "floral",
+        price: 999,
+        badge: "Édition Limitée",
+        image: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=90",
+        notes: ["Poivre Rose", "Rose de Mai", "Ambre Gris"],
+        description: "Les plus pures roses de Grasse rehaussées par une touche d'épices fraîches."
+      },
+      {
+        id: 5,
+        name: "SOLEIL D'AMBRE",
+        subtitle: "Bergamote & Jasmin Solaire",
+        category: "solar",
+        price: 799,
+        badge: "Nouveauté",
+        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=90",
+        notes: ["Bergamote", "Jasmin Sambac", "Santal de Mysore"],
+        description: "Lumière méditerranéenne capturée dans une alliance radieuse de jasmin et de santal."
+      },
+      {
+        id: 6,
+        name: "NOCTURNE SAUVAGE",
+        subtitle: "Cuir Sauvage & Cèdre Fumé",
+        category: "oud",
+        price: 1599,
+        badge: "Extrait Pur",
+        image: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=800&q=90",
+        notes: ["Safran", "Cuir de Toscane", "Fève Tonka"],
+        description: "Un cuir sombre et puissant sculpté d'épices d'Orient et de notes boisées."
+      },
+      {
+        id: 7,
+        name: "FLEUR DE SOIE",
+        subtitle: "Thé Blanc & Musc Velours",
+        category: "solar",
+        price: 699,
+        badge: "Plaisir Subtil",
+        image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=90",
+        notes: ["Thé Blanc", "Fleur de Soie", "Musc Blanc"],
+        description: "Aussi délicat qu'une caresse de soie. Une fragrance seconde peau d'une élégance absolue."
+      },
+      {
+        id: 8,
+        name: "AMBRE SUPÉRIEUR",
+        subtitle: "Ambre Doré & Myrrhe Rares",
+        category: "solar",
+        price: 1199,
+        badge: "Prestige",
+        image: "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=90",
+        notes: ["Ambre Chaud", "Myrrhe", "Patchouli"],
+        description: "Un baume ambré opulent et enivrant, enrichi de résines rares récoltées à la main."
+      }
+    ];
+
+    let cart = [];
+    let wishlist = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let checkoutItems = [];
+
+    /* ==========================================================
+       REALISTIC SMOKE, VAPOR & FRAGRANCE MIST PARTICLES ENGINE
+       ========================================================== */
+    const canvas = document.getElementById('smoke-canvas');
+    const ctx = canvas.getContext('2d');
+    let smokeParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Soft Fluid Smoke Puff Class
+    class FragranceSmokePuff {
+      constructor(x, y, isBurst = false) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 25 + (isBurst ? 35 : 15);
+        this.maxSize = this.size + Math.random() * 120 + 80;
+        
+        // Fluid flow downwards/upwards drift
+        this.vx = (Math.random() - 0.5) * (isBurst ? 4 : 1.8);
+        this.vy = (Math.random() * 2.5 + 0.8) * (Math.random() > 0.4 ? 1 : -0.8); // Flows down & drifts away
+        
+        this.alpha = isBurst ? 0.65 : 0.4;
+        this.decay = Math.random() * 0.004 + 0.002;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+
+        // Subtle luxury amber / gold smoke tint mix
+        const goldenTint = Math.random();
+        if (goldenTint > 0.6) {
+          this.colorStop1 = 'rgba(247, 231, 206, '; // Light Amber Vapor
+          this.colorStop2 = 'rgba(212, 175, 55, ';  // Gold Mist
+        } else {
+          this.colorStop1 = 'rgba(255, 255, 255, '; // Pure White Vapor
+          this.colorStop2 = 'rgba(220, 210, 190, '; // Smoky Mist
+        }
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.size += 0.8; // Expands outward as scent spreads
+        this.alpha -= this.decay;
+        this.rotation += this.rotationSpeed;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+
+        // Soft Radial Smoke Cloud Gradient
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+        grad.addColorStop(0, this.colorStop1 + (this.alpha * 0.6) + ')');
+        grad.addColorStop(0.4, this.colorStop2 + (this.alpha * 0.3) + ')');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Continuous Smoke & Vapor Emitter (Emits continuously from bottle head & background)
+    function emitContinuousFragranceMist() {
+      const nozzle = document.getElementById('hero-nozzle');
+      if (nozzle) {
+        const rect = nozzle.getBoundingClientRect();
+        if (rect.top > 0 && rect.top < window.innerHeight) {
+          // Emit soft fragrance vapor flowing down from bottle head
+          smokeParticles.push(new FragranceSmokePuff(rect.left + rect.width/2, rect.top + rect.height/2, false));
+        }
+      }
+    }
+
+    // Interactive Trigger function when user clicks bottle / product card
+    function triggerSprayMistFX(e) {
+      let x = e.clientX;
+      let y = e.clientY;
+
+      if (!x || !y) {
+        x = window.innerWidth / 2;
+        y = window.innerHeight / 2;
+      }
+
+      // Generate thick luxury fragrance mist clouds (Bokhar/Smoke)
+      for (let i = 0; i < 35; i++) {
+        smokeParticles.push(new FragranceSmokePuff(x + (Math.random() - 0.5) * 20, y + (Math.random() - 0.5) * 20, true));
+      }
+
+      // Audio Spritz Synth
+      playPerfumeSpritzSound();
+    }
+
+    function animateSmokeEngine() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = smokeParticles.length - 1; i >= 0; i--) {
+        smokeParticles[i].update();
+        smokeParticles[i].draw();
+        if (smokeParticles[i].alpha <= 0) {
+          smokeParticles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateSmokeEngine);
+    }
+
+    setInterval(emitContinuousFragranceMist, 180);
+    animateSmokeEngine();
+
+    // Web Audio Synthesizer for Spritz/Mist sound
+    function playPerfumeSpritzSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const audioCtx = new AudioCtx();
+          
+          const bufferSize = audioCtx.sampleRate * 0.25;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 3200;
+          filter.Q.value = 1.2;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          noise.start();
+        }
+      } catch (err) {}
+    }
+
+    // Cursor Follower
+    const follower = document.getElementById('cursor-follower');
+    const dot = document.getElementById('cursor-dot');
+    if (follower && dot) {
+      document.addEventListener('mousemove', (e) => {
+        follower.style.left = `${e.clientX}px`;
+        follower.style.top = `${e.clientY}px`;
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+      });
+    }
+
+    // App Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        renderProducts();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-cat');
+          renderProducts();
+        });
+      });
+
+      document.getElementById('mobile-menu-open').addEventListener('click', () => {
+        document.getElementById('mobile-drawer').classList.add('open');
+      });
+      document.getElementById('mobile-menu-close').addEventListener('click', () => {
+        document.getElementById('mobile-drawer').classList.remove('open');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('mobile-drawer').classList.remove('open');
+        });
+      });
+
+      document.getElementById('cart-open-btn').addEventListener('click', openCart);
+      document.getElementById('cart-close-btn').addEventListener('click', () => closeModal('cart-drawer-mask'));
+      document.getElementById('wishlist-open-btn').addEventListener('click', openWishlist);
+      document.getElementById('wishlist-close-btn').addEventListener('click', () => closeModal('wishlist-drawer-mask'));
+      document.getElementById('checkout-modal-close').addEventListener('click', () => closeModal('checkout-modal'));
+
+      document.getElementById('cart-checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert('Votre panier est vide.');
+          return;
+        }
+        checkoutItems = [...cart];
+        closeModal('cart-drawer-mask');
+        openCheckoutModal();
+      });
+
+      document.getElementById('whatsapp-order-form').addEventListener('submit', handleWhatsAppOrderSubmit);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = PRODUCTS.filter(prod => {
+        const matchesCategory = (activeCategory === 'all' || prod.category === activeCategory);
+        const matchesSearch = prod.name.toLowerCase().includes(searchQuery) || 
+                              prod.subtitle.toLowerCase().includes(searchQuery) ||
+                              prod.notes.some(n => n.toLowerCase().includes(searchQuery));
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted);">Aucun parfum ne correspond à votre recherche.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => {
+        const isWish = wishlist.includes(prod.id);
+        return `
+          <div class="product-card" data-id="${prod.id}" onclick="triggerSprayMistFX(event)">
+            <span class="product-badge">${prod.badge}</span>
+            <button class="wishlist-btn ${isWish ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist(${prod.id})" title="Favoris">
+              ${isWish ? '&#9829;' : '&#9825;'}
+            </button>
+            <div class="product-image-container">
+              <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+            </div>
+            <div class="product-details">
+              <div>
+                <h3 class="product-title">${prod.name}</h3>
+                <p class="product-subtitle">${prod.subtitle}</p>
+                <div class="notes-pyramid-tags">
+                  ${prod.notes.map(n => `<span class="note-tag">${n}</span>`).join('')}
+                </div>
+              </div>
+              <div class="product-card-footer">
+                <span class="product-price">${prod.price} DH</span>
+                <div class="card-actions-group">
+                  <button class="btn-outline" style="padding: 0.6rem 0.9rem; font-size: 0.65rem;" onclick="event.stopPropagation(); openQuickView(${prod.id}, event)">Aperçu</button>
+                  <button class="btn-gold" style="padding: 0.6rem 0.9rem; font-size: 0.65rem;" onclick="event.stopPropagation(); addToCart(${prod.id}, event)">+ Panier</button>
+                  <button class="btn-gold" style="padding: 0.6rem 0.9rem; font-size: 0.65rem; background: var(--text-main); color: #000;" onclick="event.stopPropagation(); buyNowDirect(${prod.id}, event)">Acheter</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 3D Card Tilt Effects
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = (centerY - y) / 18;
+          const rotateY = (x - centerX) / 18;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+      });
+    }
+
+    function addToCart(productId, e) {
+      if (e) triggerSprayMistFX(e);
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      updateBadges();
+      openCart();
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateBadges();
+      renderCartItems();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateBadges();
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 3rem; font-size: 0.85rem;">Votre panier est vide.</p>`;
+        document.getElementById('cart-total-price').textContent = `0 DH`;
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const itemTotal = prod.price * item.qty;
+        total += itemTotal;
+        return `
+          <div class="drawer-item-row">
+            <img src="${prod.image}" alt="${prod.name}">
+            <div class="drawer-item-info">
+              <h4>${prod.name}</h4>
+              <p>${prod.price} DH</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateCartQty(${prod.id}, -1)">-</button>
+                <span style="font-size: 0.8rem; min-width: 18px; text-align: center;">${item.qty}</span>
+                <button class="qty-btn" onclick="updateCartQty(${prod.id}, 1)">+</button>
+              </div>
+            </div>
+            <button class="remove-item-btn" onclick="removeFromCart(${prod.id})">&times;</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total-price').textContent = `${total} DH`;
+    }
+
+    function openCart() {
+      renderCartItems();
+      document.getElementById('cart-drawer-mask').classList.add('open');
+    }
+
+    function toggleWishlist(productId) {
+      if (wishlist.includes(productId)) {
+        wishlist = wishlist.filter(id => id !== productId);
+      } else {
+        wishlist.push(productId);
+      }
+      updateBadges();
+      renderProducts();
+      renderWishlistItems();
+    }
+
+    function renderWishlistItems() {
+      const container = document.getElementById('wishlist-items-container');
+      if (wishlist.length === 0) {
+        container.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 3rem; font-size: 0.85rem;">Aucun parfum dans vos favoris.</p>`;
+        return;
+      }
+
+      container.innerHTML = wishlist.map(id => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        return `
+          <div class="drawer-item-row">
+            <img src="${prod.image}" alt="${prod.name}">
+            <div class="drawer-item-info">
+              <h4>${prod.name}</h4>
+              <p>${prod.price} DH</p>
+            </div>
+            <button class="btn-gold" style="padding: 0.4rem 0.7rem; font-size: 0.6rem;" onclick="addToCart(${prod.id}, event); toggleWishlist(${prod.id});">+ Panier</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWishlist() {
+      renderWishlistItems();
+      document.getElementById('wishlist-drawer-mask').classList.add('open');
+    }
+
+    function buyNowDirect(productId, e) {
+      if (e) triggerSprayMistFX(e);
+      checkoutItems = [{ id: productId, qty: 1 }];
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      const summaryBox = document.getElementById('checkout-summary');
+      let total = 0;
+      
+      const itemsListHtml = checkoutItems.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const lineTotal = prod.price * item.qty;
+        total += lineTotal;
+        return `<div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+          <span>${prod.name} (x${item.qty})</span>
+          <strong>${lineTotal} DH</strong>
+        </div>`;
+      }).join('');
+
+      summaryBox.innerHTML = `
+        <h4 style="font-family: var(--font-heading); margin-bottom: 0.8rem; color: var(--gold-light);">Récapitulatif de la Commande</h4>
+        ${itemsListHtml}
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 0.8rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 1rem; font-weight: 600;">
+          <span>Total à payer à la livraison:</span>
+          <span style="color: var(--gold-primary);">${total} DH</span>
+        </div>
+      `;
+
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function handleWhatsAppOrderSubmit(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const notes = document.getElementById('cust-notes').value.trim();
+
+      if (!name || !phone || !city || !address) {
+        alert('Veuillez remplir tous les champs obligatoires.');
+        return;
+      }
+
+      const orderDate = new Date().toLocaleDateString('fr-MA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      let totalAmount = 0;
+      let productDetailsText = "";
+
+      checkoutItems.forEach((item, index) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const subtotal = prod.price * item.qty;
+        totalAmount += subtotal;
+        productDetailsText += `\n ${index + 1}. *${prod.name}*`;
+        productDetailsText += `\n    • Quantité: ${item.qty}`;
+        productDetailsText += `\n    • Prix Unitaire: ${prod.price} DH`;
+        productDetailsText += `\n    • Sous-total: ${subtotal} DH\n`;
+      });
+
+      let msg = `*COMMANDE ROYALE — L'ÉLIXIR RARE*\n`;
+      msg += `----------------------------------\n`;
+      msg += `*Nom du Client:* ${name}\n`;
+      msg += `*Téléphone:* ${phone}\n`;
+      msg += `*Ville:* ${city}\n`;
+      msg += `*Adresse:* ${address}\n`;
+      msg += `*Date:* ${orderDate}\n`;
+      msg += `----------------------------------\n`;
+      msg += `*DÉTAILS:*${productDetailsText}\n`;
+      msg += `----------------------------------\n`;
+      msg += `*MONTANT TOTAL:* *${totalAmount} DH*\n`;
+      msg += `*Paiement:* À la Livraison (Beni Mellal & Maroc)\n`;
+      
+      if (notes) {
+        msg += `----------------------------------\n`;
+        msg += `*Notes:* ${notes}\n`;
+      }
+
+      const encodedMsg = encodeURIComponent(msg);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`, '_blank');
+
+      cart = [];
+      updateBadges();
+      closeModal('checkout-modal');
+    }
+
+    function openQuickView(productId, e) {
+      if (e) triggerSprayMistFX(e);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      const container = document.getElementById('quickview-content');
+
+      container.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;">
+          <div style="height: 350px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-subtle);">
+            <img src="${prod.image}" alt="${prod.name}" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div>
+            <span class="product-badge" style="position: static; display: inline-block; margin-bottom: 0.8rem;">${prod.badge}</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.4rem;">${prod.name}</h3>
+            <p style="font-family: var(--font-serif); font-style: italic; color: var(--gold-primary); font-size: 1.1rem; margin-bottom: 1rem;">${prod.subtitle}</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.7;">${prod.description}</p>
+            <div style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1.5rem;">${prod.price} DH</div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn-gold" onclick="addToCart(${prod.id}, event); closeModal('quickview-modal');">+ Ajouter au Panier</button>
+              <button class="btn-whatsapp" style="width: auto;" onclick="buyNowDirect(${prod.id}, event); closeModal('quickview-modal');">Acheter sur WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('quickview-modal').classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function updateBadges() {
+      const cartTotalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-badge').textContent = cartTotalCount;
+      document.getElementById('wishlist-badge').textContent = wishlist.length;
+    }
+  </script>
+</body>
+</html>
